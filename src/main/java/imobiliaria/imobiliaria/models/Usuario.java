@@ -26,11 +26,11 @@ public class Usuario {
     @Column(nullable = false)
     private String senha;
 
-    // Podemos ter um enum para diferenciar PROPRIETARIO, CORRETOR, ADMIN, etc.
+
     @Column(nullable = false)
     private String role = "PROPRIETARIO";
 
-    // Relacionamento: Um usuário pode ser dono de vários imóveis
+
     @OneToMany(mappedBy = "proprietario", cascade = CascadeType.ALL)
     private List<Imovel> imoveis;
 }

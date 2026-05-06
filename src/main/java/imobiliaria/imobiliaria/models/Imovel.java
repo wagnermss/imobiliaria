@@ -21,10 +21,10 @@ public class Imovel {
     private Long id;
 
     @Column(nullable = false)
-    private String endereco; // Pode ser evoluído para uma entidade Endereco separada
+    private String endereco;
 
     @Column(nullable = false)
-    private BigDecimal valor; // BigDecimal é a melhor prática em Java para valores monetários
+    private BigDecimal valor;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -38,7 +38,6 @@ public class Imovel {
     @Column(nullable = false)
     private FinalidadeImovel finalidade;
 
-    // Relacionamento: Muitos imóveis podem pertencer a um mesmo proprietário
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proprietario_id", nullable = false)
     private Usuario proprietario;
